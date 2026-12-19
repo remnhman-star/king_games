@@ -1,58 +1,28 @@
-const form = document.querySelector('#chatForm');
-const input = document.querySelector('#message');
-const messages = document.querySelector('#messages');
-const statusLine = document.querySelector('#status');
-const send = document.querySelector('.send');
-
-function addBubble(role, text) {
-  const item = document.createElement('div');
-  item.className = `bubble ${role}`;
-  const label = document.createElement('b');
-  label.textContent = role === 'ai' ? 'KING AI' : 'אתה';
-  const body = document.createElement('p');
-  body.textContent = text;
-  item.append(label, body);
-  messages.append(item);
-  messages.scrollTop = messages.scrollHeight;
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$('#year').textContent=new Date().getFullYear();
+const modal=$('#modal'), area=$('#gameArea'), title=$('#modalTitle');
+function openGame(name){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ if(name==='tic')ticGame();if(name==='reaction')reactionGame();if(name==='memory')memoryGame();}
+function closeGame(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';area.innerHTML='';}
+$('#closeModal').onclick=closeGame;modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+$$('[data-game]').forEach(b=>b.onclick=()=>openGame(b.dataset.game));
+function ticGame(){title.textContent='איקס עיגול';area.innerHTML=`<div class="game-box"><p class="game-status" id="ticStatus">התור של X</p><div class="tic-board">${Array.from({length:9},(_,i)=>`<button class="tic-cell" data-cell="${i}" aria-label="משבצת ${i+1}"></button>`).join('')}</div><p class="result" id="ticResult">שחקו בתורות — X מתחיל.</p><button class="small-action" id="ticReset">משחק חדש</button></div>`;
+ let board=Array(9).fill(''),turn='X',done=false;const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function reset(){board.fill('');turn='X';done=false;$$('.tic-cell').forEach(c=>{c.textContent='';c.className='tic-cell'});$('#ticStatus').textContent='התור של X';$('#ticResult').textContent='שחקו בתורות — X מתחיל.'}
+ $$('.tic-cell').forEach(c=>c.onclick=()=>{let i=+c.dataset.cell;if(done||board[i])return;board[i]=turn;c.textContent=turn;c.classList.toggle('o',turn==='O');let win=wins.find(line=>line.every(n=>board[n]===turn));if(win){done=true;$('#ticStatus').textContent=`${turn} ניצח!`;$('#ticResult').textContent='כל הכבוד! ניצחון מעולה 🏆';win.forEach(n=>$$(`[data-cell="${n}"]`)[0].style.background='#254436')}else if(board.every(Boolean)){done=true;$('#ticStatus').textContent='תיקו!';$('#ticResult').textContent='משחק צמוד. נסו שוב!'}else{turn=turn==='X'?'O':'X';$('#ticStatus').textContent=`התור של ${turn}`}});$('#ticReset').onclick=reset;
 }
-
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const message = input.value.trim();
-  if (!message) return;
-  addBubble('user', message);
-  input.value = '';
-  send.disabled = true;
-  statusLine.textContent = 'KING AI חושב...';
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message })
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Request failed');
-    addBubble('ai', data.answer);
-    statusLine.textContent = 'מחובר לשרת הצ׳אט.';
-  } catch (error) {
-    addBubble('ai', `לא הצלחתי להתחבר: ${error.message}`);
-    statusLine.textContent = 'צריך לבדוק את הגדרות השרת.';
-  } finally {
-    send.disabled = false;
-    input.focus();
-  }
-});
-
-document.querySelectorAll('.tab').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    button.classList.add('active');
-    const chat = button.dataset.tab === 'chat';
-    document.querySelector('#chatPanel').hidden = !chat;
-    document.querySelector('#mediaPanel').hidden = chat;
-    if (!chat) {
-      document.querySelector('#mediaTitle').textContent = button.dataset.tab === 'image' ? 'יצירת תמונות' : 'יצירת סרטונים';
-      document.querySelector('#mediaInfo').textContent = 'הממשק מוכן. כדי להפעיל יצירה אמיתית צריך לחבר ספק תמונות או וידאו מתאים.';
-    }
-  });
-});
+function reactionGame(){title.textContent='מבחן תגובה';area.innerHTML=`<div class="game-box"><p class="game-status">בדקו כמה מהר אתם מגיבים</p><button class="reaction-pad" id="reactionPad">לחצו כדי להתחיל</button><p class="result" id="reactionResult">לחצו על הכפתור, חכו לירוק ואז לחצו שוב מהר!</p><button class="small-action" id="reactionAgain">נסה שוב</button></div>`;
+ let state='start',timer=null,start=0;const pad=$('#reactionPad'),msg=$('#reactionResult');
+ function reset(){clearTimeout(timer);state='wait';pad.className='reaction-pad wait';pad.textContent='חכו לירוק...';msg.textContent='אל תלחצו עדיין!';timer=setTimeout(()=>{if(state==='wait'){state='ready';start=performance.now();pad.className='reaction-pad ready';pad.textContent='עכשיו!!!'}},1200+Math.random()*2800)}
+ pad.onclick=()=>{if(state==='start'||state==='done'){reset()}else if(state==='wait'){clearTimeout(timer);state='done';pad.className='reaction-pad';pad.textContent='מוקדם מדי!';msg.textContent='צריך לחכות עד שהכפתור יהפוך לירוק.'}else if(state==='ready'){let ms=Math.round(performance.now()-start);state='done';pad.className='reaction-pad';pad.textContent=ms+' ms';msg.textContent=ms<250?'וואו! תגובה מהירה במיוחד ⚡':ms<400?'תוצאה יפה! נסו לשפר.':'אפשר להשתפר — עוד ניסיון?'}};$('#reactionAgain').onclick=()=>{state='start';pad.className='reaction-pad';pad.textContent='לחצו כדי להתחיל';msg.textContent='לחצו על הכפתור, חכו לירוק ואז לחצו שוב מהר!';clearTimeout(timer)};
+}
+function memoryGame(){title.textContent='אתגר הזיכרון';area.innerHTML=`<div class="game-box"><p class="game-status" id="memoryStatus">מצאו את כל 6 הזוגות</p><div class="memory-grid" id="memoryGrid"></div><p class="result" id="memoryResult">הפכו שני קלפים בכל תור.</p><button class="small-action" id="memoryReset">ערבב מחדש</button></div>`;
+ const symbols=['★','◆','●','♥','☀','♛'];let first=null,lock=false,matches=0,moves=0;function setup(){first=null;lock=false;matches=0;moves=0;let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);$('#memoryGrid').innerHTML=deck.map((s,i)=>`<button class="memory-card" data-index="${i}" data-symbol="${s}" aria-label="קלף ${i+1}">?</button>`).join('');$('#memoryStatus').textContent='מצאו את כל 6 הזוגות';$('#memoryResult').textContent='הפכו שני קלפים בכל תור.';$$('.memory-card').forEach(c=>c.onclick=()=>flip(c))}
+ function flip(c){if(lock||c.classList.contains('flipped')||c.classList.contains('matched'))return;c.classList.add('flipped');c.textContent=c.dataset.symbol;if(!first){first=c;return}moves++;if(first.dataset.symbol===c.dataset.symbol){first.classList.add('matched');c.classList.add('matched');first=null;matches++;$('#memoryStatus').textContent=`נמצאו ${matches} מתוך 6 זוגות`;if(matches===6)$('#memoryResult').textContent=`ניצחתם ב־${moves} מהלכים! 🏆`}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.classList.remove('flipped');c.classList.remove('flipped');prev.textContent='?';c.textContent='?';lock=false},750)}}
+ setup();$('#memoryReset').onclick=setup;
+}
+function randomGame(){let cards=[...$$('[data-game]')];let pick=cards[Math.floor(Math.random()*cards.length)];if(pick)openGame(pick.dataset.game)}
+$('#randomTop').onclick=randomGame;$('#randomBottom').onclick=randomGame;$('#dailyBtn').onclick=()=>{openGame('reaction')};
+$$('.filter').forEach(f=>f.onclick=()=>{$$('.filter').forEach(x=>x.classList.remove('active'));f.classList.add('active');filterGames()});
+$('#search').addEventListener('input',filterGames);
+function filterGames(){let active=$('.filter.active').dataset.filter,query=$('#search').value.trim();let shown=0;$$('.game-card').forEach(card=>{let ok=(active==='all'||card.dataset.category===active)&&card.dataset.name.includes(query);card.classList.toggle('hidden',!ok);if(ok)shown++});$('#noResults').hidden=shown!==0}
