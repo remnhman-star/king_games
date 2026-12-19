@@ -20,7 +20,7 @@
         <div class="eyebrow"><span class="live-dot"></span> עולם המשחקים פתוח לכולם</div>
         <h1>המשחק הבא שלך<br><span class="gradient">מתחיל כאן.</span></h1>
         <p>ברוכים הבאים ל־KING GAMES — משחקים מהירים, אתגרים ושיאים. בלי הורדות ובלי תשלום.</p>
-        <div class="hero-actions"><a class="btn primary" href="#games">בואו לשחק <span>←</span></a><button class="btn secondary" id="dailyBtn">אתגר יומי ✦</button></div>
+        <div class="hero-actions"><button class="btn primary" id="heroPlay" type="button">בואו לשחק <span>←</span></button><button class="btn secondary" id="dailyBtn">אתגר יומי ✦</button></div>
         <div class="stats"><div><strong>03</strong><span>משחקים זמינים</span></div><i></i><div><strong>100%</strong><span>בחינם</span></div><i></i><div><strong>∞</strong><span>כיף</span></div></div>
       </div>
       <div class="hero-art">
@@ -58,4 +58,14 @@
   <footer><a class="brand" href="#"><span class="crown">♛</span><span>KING<span class="purple">GAMES</span></span></a><span>נבנה בשביל לשחק. © <span id="year"></span> KING GAMES</span><a href="#games">חזרה למשחקים ↑</a></footer>
   <div class="modal" id="modal" aria-hidden="true"><div class="modal-panel"><div class="modal-head"><div><span class="eyebrow">KING GAMES ARCADE</span><h2 id="modalTitle">משחק</h2></div><button class="close" id="closeModal" aria-label="סגור">✕</button></div><div id="gameArea"></div></div></div>
   <script src="app.js"></script>
+  <script>
+    // Make the main play button reliably jump to the game library.
+    document.getElementById('heroPlay')?.addEventListener('click', function () {
+      const games = document.getElementById('games');
+      if (games) {
+        games.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#games');
+      }
+    });
+  </script>
 </body></html>
