@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="KING GAMES — משחקים כיפיים בחינם, ישירות בדפדפן.">
+  <title>KING GAMES | עולם המשחקים שלך</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow glow-one"></div><div class="bg-glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KING GAMES"><span class="crown">♛</span><span>KING<span class="purple">GAMES</span></span></a>
+    <nav><a href="#games">משחקים</a><a href="#features">מה יש באתר?</a></nav>
+    <button class="profile" id="randomTop">🎲 הפתע אותי</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> עולם המשחקים פתוח לכולם</div>
+        <h1>המשחק הבא שלך<br><span class="gradient">מתחיל כאן.</span></h1>
+        <p>ברוכים הבאים ל־KING GAMES — משחקים מהירים, אתגרים ושיאים. בלי הורדות ובלי תשלום.</p>
+        <div class="hero-actions"><a class="btn primary" href="#games">בואו לשחק <span>←</span></a><button class="btn secondary" id="dailyBtn">אתגר יומי ✦</button></div>
+        <div class="stats"><div><strong>03</strong><span>משחקים זמינים</span></div><i></i><div><strong>100%</strong><span>בחינם</span></div><i></i><div><strong>∞</strong><span>כיף</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="game-cube"><span>♛</span><small>KING</small></div>
+        <div class="float-card card-score"><span>🏆</span><div><b>השיא הבא שלך</b><small>מחכה מעבר לפינה</small></div></div>
+        <div class="float-card card-play"><span class="play-icon">▶</span><div><b>PLAY NOW</b><small>מוכן להתחיל?</small></div></div>
+      </div>
+    </section>
+    <section class="section" id="games">
+      <div class="section-head"><div><div class="eyebrow">בחר את האתגר שלך</div><h2>ספריית המשחקים</h2><p>שלושה משחקים שאפשר להתחיל לשחק מיד.</p></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="חפש משחק..." aria-label="חפש משחק"></div></div>
+      <div class="filters"><button class="filter active" data-filter="all">הכול</button><button class="filter" data-filter="brain">חשיבה</button><button class="filter" data-filter="quick">מהירות</button></div>
+      <div class="games-grid">
+        <article class="game-card" data-name="איקס עיגול" data-category="brain">
+          <div class="game-thumb thumb-tic"><span class="thumb-label">חשיבה</span><div class="tic-art"><b>×</b><b>○</b><b>○</b><b>×</b></div></div>
+          <div class="game-info"><div><h3>איקס עיגול</h3><p>מי יצליח ליצור שלישייה?</p></div><span class="game-emoji">⭕</span></div>
+          <button class="play-btn" data-game="tic">שחק עכשיו <span>←</span></button>
+        </article>
+        <article class="game-card" data-name="מבחן תגובה" data-category="quick">
+          <div class="game-thumb thumb-reaction"><span class="thumb-label">מהירות</span><div class="target">⚡</div><div class="speed-lines"></div></div>
+          <div class="game-info"><div><h3>מבחן תגובה</h3><p>כמה מהר תגיב כשהצבע יתחלף?</p></div><span class="game-emoji">⚡</span></div>
+          <button class="play-btn" data-game="reaction">שחק עכשיו <span>←</span></button>
+        </article>
+        <article class="game-card" data-name="זיכרון" data-category="brain">
+          <div class="game-thumb thumb-memory"><span class="thumb-label">חשיבה</span><div class="memory-art"><i>★</i><i>◆</i><i>●</i><i>♥</i></div></div>
+          <div class="game-info"><div><h3>אתגר הזיכרון</h3><p>מצא את כל הזוגות והתאמן בזיכרון.</p></div><span class="game-emoji">🧠</span></div>
+          <button class="play-btn" data-game="memory">שחק עכשיו <span>←</span></button>
+        </article>
+      </div>
+      <p class="no-results" id="noResults" hidden>לא מצאנו משחק כזה. נסה לחפש משהו אחר.</p>
+    </section>
+    <section class="feature-strip" id="features"><div class="feature"><span>🚀</span><div><b>מתחילים מיד</b><small>בלי התקנות ובלי המתנה.</small></div></div><div class="feature"><span>🔒</span><div><b>פשוט ובטוח</b><small>אין צורך לפתוח חשבון.</small></div></div><div class="feature"><span>💜</span><div><b>חינם לשחק</b><small>כל המשחקים באתר בחינם.</small></div></div></section>
+    <section class="challenge"><div><div class="eyebrow">לא יודעים במה לבחור?</div><h2>תנו למזל להחליט.</h2><p>לחיצה אחת ותגלו איזה משחק מחכה לכם.</p></div><button class="btn primary" id="randomBottom">🎲 בחר לי משחק</button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="crown">♛</span><span>KING<span class="purple">GAMES</span></span></a><span>נבנה בשביל לשחק. © <span id="year"></span> KING GAMES</span><a href="#games">חזרה למשחקים ↑</a></footer>
+  <div class="modal" id="modal" aria-hidden="true"><div class="modal-panel"><div class="modal-head"><div><span class="eyebrow">KING GAMES ARCADE</span><h2 id="modalTitle">משחק</h2></div><button class="close" id="closeModal" aria-label="סגור">✕</button></div><div id="gameArea"></div></div></div>
+  <script src="app.js"></script>
+</body></html>
